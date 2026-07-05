@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quixotic — Finance that moves at your pace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="20" height="20"><path d="M16 2 L29 9 V23 L16 30 L3 23 V9 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>
+      </span>
+      Quixotic
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#top">Home</a>
+      <a href="#features">Features</a>
+      <a href="#manage">Manage</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="#pricing" class="btn btn--primary btn--sm">Get started</a>
+      <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy reveal">
+      <span class="eyebrow">◆ Finance, uncomplicated</span>
+      <h1 class="hero__title">Money moves.<br>So should <em>you</em>.</h1>
+      <p class="hero__sub">Quixotic pulls your spending, transfers, and exchange rates into one calm view — so every decision is a clear one, not a guess.</p>
+      <div class="hero__cta">
+        <a href="#pricing" class="btn btn--primary">Start free</a>
+        <a href="#manage" class="btn btn--ghost">See how it works →</a>
+      </div>
+      <div class="hero__proof">
+        <div class="avatars" aria-hidden="true">
+          <span style="--c:#7A5CFA"></span>
+          <span style="--c:#FF7A59"></span>
+          <span style="--c:#1FBE8C"></span>
+        </div>
+        <p><strong>200k+</strong> people already track smarter with Quixotic</p>
+      </div>
+    </div>
+
+    <!-- signature interactive element: live-feel currency converter -->
+    <div class="hero__panel reveal" style="--d:120ms">
+      <div class="converter" id="converter">
+        <div class="converter__head">
+          <span>Convert currency</span>
+          <span class="converter__pulse" aria-hidden="true"></span>
+        </div>
+
+        <div class="converter__row">
+          <label class="sr-only" for="fromAmt">Amount to convert</label>
+          <input id="fromAmt" class="converter__input" type="number" value="1000" min="0" step="1" inputmode="decimal">
+          <select id="fromCur" class="converter__select" aria-label="From currency">
+            <option value="USD">🇺🇸 USD</option>
+            <option value="EUR">🇪🇺 EUR</option>
+            <option value="GBP">🇬🇧 GBP</option>
+            <option value="KWD">🇰🇼 KWD</option>
+            <option value="INR">🇮🇳 INR</option>
+          </select>
+        </div>
+
+        <button class="converter__swap" id="converterSwap" aria-label="Swap currencies">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7h13l-4-4M17 17H4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="converter__row">
+          <span class="converter__result" id="toAmt">886.50</span>
+          <select id="toCur" class="converter__select" aria-label="To currency">
+            <option value="USD">🇺🇸 USD</option>
+            <option value="EUR" selected>🇪🇺 EUR</option>
+            <option value="GBP">🇬🇧 GBP</option>
+            <option value="KWD">🇰🇼 KWD</option>
+            <option value="INR">🇮🇳 INR</option>
+          </select>
+        </div>
+
+        <p class="converter__rate" id="converterRate">1 USD = 0.8865 EUR · mid-market rate</p>
+      </div>
+
+      <div class="floaty floaty--credit" style="--d:280ms">
+        <p class="floaty__label">Total balance</p>
+        <p class="floaty__amt">$8,945.89 <span class="tag tag--up">+12%</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ticker tape: signature motif -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">◆ Features</span>
+      <h2>Everything you check daily,<br>in one honest place</h2>
+      <p class="section__sub">No dashboards you need a manual for. Just the three things that actually change how you spend.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <div class="card__icon" style="--c:#7A5CFA">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 4v2" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Budget planning</h3>
+        <p>Set monthly limits per category and get nudged before you break them, not after.</p>
+      </article>
+      <article class="card reveal" style="--d:80ms">
+        <div class="card__icon" style="--c:#FF7A59">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12l4-6 4 8 4-10 4 8 3-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Spending clarity</h3>
+        <p>Every transaction sorted into a category automatically, so patterns show up on their own.</p>
+      </article>
+      <article class="card reveal" style="--d:160ms">
+        <div class="card__icon" style="--c:#1FBE8C">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Real-time tracking</h3>
+        <p>Balances and exchange rates update the moment they change — no refresh, no lag.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANAGE TRANSACTIONS ============ -->
+<section class="section section--tint" id="manage">
+  <div class="container grid grid--2 grid--center">
+    <div class="reveal">
+      <span class="eyebrow">◆ Transactions</span>
+      <h2>Every transfer,<br>accounted for</h2>
+      <p class="section__sub">Track transactions across every currency you hold, with a running record you can hand to your accountant without editing it first.</p>
+
+      <div class="accordion" id="accordionA">
+        <button class="accordion__item is-open" data-target="a1">
+          <span>Custom expense reports</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="a1">
+          <p>Build a report around any category, date range, or merchant — export it in a click.</p>
+        </div>
+
+        <button class="accordion__item" data-target="a2">
+          <span>Enhanced security</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="a2">
+          <p>Every session is device-verified, and sensitive actions need a second confirmation.</p>
+        </div>
+
+        <button class="accordion__item" data-target="a3">
+          <span>Priority support</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="a3">
+          <p>Real people, average first reply under four minutes, around the clock.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:100ms">
+      <div class="tx-card">
+        <div class="tx-card__head">
+          <span>Recent transactions</span>
+          <span class="tx-card__count">4</span>
+        </div>
+        <ul class="tx-list" id="txList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPTIMIZED SYSTEM ============ -->
+<section class="section">
+  <div class="container grid grid--2 grid--center grid--reverse">
+    <div class="reveal">
+      <div class="rate-card">
+        <div class="rate-card__row">
+          <span class="rate-card__flag">🇰🇼</span>
+          <div><p>Kuwaiti Dinar</p><small>KWD</small></div>
+          <strong>5,780.00</strong>
+        </div>
+        <div class="rate-card__row">
+          <span class="rate-card__flag">🇪🇺</span>
+          <div><p>Euro</p><small>EUR</small></div>
+          <strong>3,456.20</strong>
+        </div>
+        <div class="rate-card__row">
+          <span class="rate-card__flag">🇺🇸</span>
+          <div><p>US Dollar</p><small>USD</small></div>
+          <strong>3,657.90</strong>
+        </div>
+        <div class="rate-card__row">
+          <span class="rate-card__flag">🇮🇳</span>
+          <div><p>Indian Rupee</p><small>INR</small></div>
+          <strong>1,34,500</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:100ms">
+      <span class="eyebrow">◆ Management</span>
+      <h2>One system,<br>every rate covered</h2>
+      <p class="section__sub">Rates refresh continuously so what you see at checkout is what actually clears — no surprise spread.</p>
+
+      <div class="accordion" id="accordionB">
+        <button class="accordion__item is-open" data-target="b1">
+          <span>Real-time currency updates</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="b1">
+          <p>Rates refresh on a live feed, so cross-border transfers use the actual current price.</p>
+        </div>
+        <button class="accordion__item" data-target="b2">
+          <span>Custom secure payments</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="b2">
+          <p>Set spend limits per recipient or category, revocable in one tap.</p>
+        </div>
+        <button class="accordion__item" data-target="b3">
+          <span>Instant transaction history</span><span class="accordion__chev">⌄</span>
+        </button>
+        <div class="accordion__panel" id="b3">
+          <p>Search any past transfer by name, amount, or date in under a second.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section--tint" id="pricing">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">◆ Pricing</span>
+      <h2>Pick a plan,<br>change your mind later</h2>
+      <p class="section__sub">Every plan tracks unlimited transactions. The difference is how deep you want the reports to go.</p>
+
+      <div class="toggle" id="billingToggle">
+        <button class="toggle__opt is-active" data-mode="monthly">Monthly</button>
+        <button class="toggle__opt" data-mode="yearly">Yearly <span class="toggle__badge">2 months free</span></button>
+      </div>
+    </div>
+
+    <div class="grid grid--3 pricing-grid">
+      <article class="price-card reveal">
+        <p class="price-card__name">Starter</p>
+        <p class="price-card__amt"><span>$</span><span class="price-card__num" data-monthly="9" data-yearly="90">9</span><small>/mo</small></p>
+        <p class="price-card__desc">For tracking your own money, clearly.</p>
+        <a href="#" class="btn btn--outline btn--block">Get started</a>
+        <ul class="price-card__list">
+          <li>Expense tracking</li>
+          <li>Income management</li>
+          <li>Basic reports</li>
+          <li>Budgeting tools</li>
+        </ul>
+      </article>
+
+      <article class="price-card price-card--featured reveal" style="--d:80ms">
+        <span class="price-card__tag">Most popular</span>
+        <p class="price-card__name">Growth</p>
+        <p class="price-card__amt"><span>$</span><span class="price-card__num" data-monthly="19" data-yearly="190">19</span><small>/mo</small></p>
+        <p class="price-card__desc">For households and side businesses.</p>
+        <a href="#" class="btn btn--primary btn--block">Get started</a>
+        <ul class="price-card__list">
+          <li>Everything in Starter</li>
+          <li>Cash flow management</li>
+          <li>Advanced financial reports</li>
+          <li>Tax calculation & support</li>
+        </ul>
+      </article>
+
+      <article class="price-card reveal" style="--d:160ms">
+        <p class="price-card__name">Business</p>
+        <p class="price-card__amt"><span>$</span><span class="price-card__num" data-monthly="29" data-yearly="290">29</span><small>/mo</small></p>
+        <p class="price-card__desc">For teams that need shared visibility.</p>
+        <a href="#" class="btn btn--outline btn--block">Get started</a>
+        <ul class="price-card__list">
+          <li>Everything in Growth</li>
+          <li>Payroll management</li>
+          <li>Custom financial reports</li>
+          <li>Multi-user access</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-banner">
+  <div class="container cta-banner__inner reveal">
+    <h2>Bring your whole team<br>onto one ledger</h2>
+    <p>Shared views, real-time syncing, and nobody stuck exporting spreadsheets at midnight.</p>
+    <div class="hero__cta">
+      <a href="#pricing" class="btn btn--light">Get started</a>
+      <a href="#contact" class="btn btn--ghost btn--ghost-light">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20"><path d="M16 2 L29 9 V23 L16 30 L3 23 V9 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>
+        </span>
+        Quixotic
+      </a>
+      <p>Make sense of your money in one calm view.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Address</h4>
+      <p>+88 017 0107 6703</p>
+      <p>hello@quixotic.app</p>
+    </div>
+    <div class="footer__col">
+      <h4>Explore</h4>
+      <p><a href="#top">Home</a></p>
+      <p><a href="#features">Features</a></p>
+      <p><a href="#pricing">Pricing</a></p>
+    </div>
+    <div class="footer__col">
+      <h4>Support</h4>
+      <p><a href="#">Help center</a></p>
+      <p><a href="#">Privacy policy</a></p>
+      <p><a href="#">About us</a></p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2026 Quixotic. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
